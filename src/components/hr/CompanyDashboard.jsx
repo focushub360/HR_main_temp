@@ -99,12 +99,12 @@ const CompanyDashboard = () => {
         </div>
       </div>
 
-      <div className="alert alert-success d-flex justify-content-between align-items-center" role="alert" style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.2)', color: 'var(--success)' }}>
+      <div className="alert alert-success d-flex justify-content-between align-items-center" role="alert" style={{ background: 'rgba(16, 185, 129, 0.15)', border: '1px solid rgba(16, 185, 129, 0.3)', color: 'var(--success)' }}>
         <div>
-          <h4 className="alert-heading mb-1">{getGreeting()}, {user?.name || "Admin"}! ðŸ‘‘</h4>
-          <p className="mb-0">Logged in as: <strong>{user?.email}</strong></p>
+          <h4 className="alert-heading mb-1" style={{ color: 'var(--success)' }}>{getGreeting()}, {user?.name || "Admin"}! 👑</h4>
+          <p className="mb-0" style={{ color: 'var(--success)' }}>Logged in as: <strong>{user?.email}</strong></p>
         </div>
-        <div className="text-end">
+        <div className="text-end" style={{ color: 'var(--success)' }}>
           <small>System Status: Online</small>
         </div>
       </div>
@@ -245,4 +245,3 @@ const CompanyDashboard = () => {
 };
 
 export default CompanyDashboard;
-

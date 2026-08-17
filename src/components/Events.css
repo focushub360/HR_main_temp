@@ -11,7 +11,7 @@
   border-radius: 50% !important;
   padding: 12px 0;
   font-weight: 500;
-  color: #1a1a1a;
+  color: var(--text-main);
   transition: 0.2s ease;
 }
 
@@ -37,7 +37,7 @@
   background: none;
   font-weight: bold;
   font-size: 1rem;
-  color: #222;
+  color: var(--text-main);
 }
 
 .react-calendar__month-view__weekdays {
@@ -45,9 +45,17 @@
   text-transform: uppercase;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #777;
+  color: var(--text-muted);
 }
 
 .react-calendar__month-view__days__day--weekend {
   color: red !important;
+}
+[data-theme='dark'] .react-calendar__tile--now {
+  background: rgba(79, 70, 229, 0.25) !important;
+  color: #a5b4fc !important;
+}
+
+[data-theme='dark'] .react-calendar__tile:enabled:hover {
+  background: rgba(79, 70, 229, 0.18) !important;
 }

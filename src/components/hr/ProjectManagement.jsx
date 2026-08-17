@@ -224,7 +224,7 @@ const ProjectCard = ({ project, tasks = [], employees, onAddTask }) => {
                         {(project.teamMembers?.length || 0) > 5 && (
                             <div style={{
                                 width: 28, height: 28, borderRadius: '50%', marginLeft: -8,
-                                background: '#e2e8f0', color: '#64748b', fontSize: 10, fontWeight: 700,
+                                background: 'var(--surface-soft)', color: 'var(--text-muted)', fontSize: 10, fontWeight: 700,
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                             }}>+{project.teamMembers.length - 5}</div>
                         )}

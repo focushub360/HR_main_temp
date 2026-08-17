@@ -3,17 +3,40 @@ import Employee from '../models/Employee.js';
 import { getNextSequence } from '../models/Counter.js';
 import asyncHandler from '../utils/asyncHandler.js';
 
+// Embeds each employee list onto its company object as `employeeAccounts`,
+// matching the shape the old Firestore-backed API returned (the frontend,
+// e.g. HRDashboard.jsx, reads `company.employeeAccounts.length` directly).
+const attachEmployeeAccounts = async (companies) => {
+  const isArray = Array.isArray(companies);
+  const list = isArray ? companies : [companies];
+
+  const companyIds = list.map((c) => c.id);
+  const allEmployees = await Employee.find({ companyId: { $in: companyIds } });
+
+  const withEmployees = list.map((c) => {
+    const plain = c.toJSON ? c.toJSON() : c;
+    return {
+      ...plain,
+      employeeAccounts: allEmployees.filter((e) => e.companyId === c.id)
+    };
+  });
+
+  return isArray ? withEmployees : withEmployees[0];
+};
+
 // GET /api/companies
 export const getCompanies = asyncHandler(async (req, res) => {
   const companies = await Company.find().sort({ id: 1 });
-  res.json(companies);
+  const withEmployees = await attachEmployeeAccounts(companies);
+  res.json(withEmployees);
 });
 
 // GET /api/companies/:id
 export const getCompanyById = asyncHandler(async (req, res) => {
   const company = await Company.findOne({ id: Number(req.params.id) });
   if (!company) return res.status(404).json({ error: 'Company not found' });
-  res.json(company);
+  const withEmployees = await attachEmployeeAccounts(company);
+  res.json(withEmployees);
 });
 
 // POST /api/companies
@@ -45,7 +68,7 @@ export const createCompany = asyncHandler(async (req, res) => {
     }
   });
 
-  res.status(201).json(company);
+  res.status(201).json({ ...company.toJSON(), employeeAccounts: [] });
 });
 
 // PUT /api/companies/:id
@@ -57,7 +80,7 @@ export const updateCompany = asyncHandler(async (req, res) => {
     { new: true }
   );
   if (!updated) return res.status(404).json({ error: 'Company not found' });
-  res.json(updated);
+  res.json(await attachEmployeeAccounts(updated));
 });
 
 // DELETE /api/companies/:id
@@ -89,7 +112,7 @@ export const updateCompanySettings = asyncHandler(async (req, res) => {
     { new: true }
   );
   if (!updated) return res.status(404).json({ error: 'Company not found' });
-  res.json(updated);
+  res.json(await attachEmployeeAccounts(updated));
 });
 
 // PUT /api/companies/:companyId/admin

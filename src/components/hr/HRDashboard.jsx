@@ -333,13 +333,13 @@ const HRDashboard = () => {
           }}>
             <div className="modal-dialog modal-dialog-centered">
               <div className="modal-content border-0 shadow-lg" style={{
-                backgroundColor: '#ffffff',
-                color: '#1e293b',
+                backgroundColor: 'var(--surface)',
+                color: 'var(--text-main)',
                 borderRadius: '16px',
                 overflow: 'hidden'
               }}>
                 <div className="modal-header border-0 p-4 pb-0">
-                  <h4 className="modal-title fw-bold" style={{ color: '#0f172a' }}>Add New Employee</h4>
+                  <h4 className="modal-title fw-bold" style={{ color: 'var(--text-main)' }}>Add New Employee</h4>
                   <button
                     type="button"
                     onClick={() => setShowAddEmployee(false)}
@@ -360,10 +360,10 @@ const HRDashboard = () => {
                         }
                         placeholder="e.g. John Doe"
                         style={{
-                          backgroundColor: '#f8fafc',
-                          color: '#0f172a',
+                          backgroundColor: 'var(--surface-soft)',
+                          color: 'var(--text-main)',
                           borderRadius: '8px',
-                          border: '2px solid #e2e8f0',
+                          border: '2px solid var(--border-color)',
                           fontSize: '1rem'
                         }}
                       />
@@ -379,10 +379,10 @@ const HRDashboard = () => {
                         }
                         placeholder="name@company.com"
                         style={{
-                          backgroundColor: '#f8fafc',
-                          color: '#0f172a',
+                          backgroundColor: 'var(--surface-soft)',
+                          color: 'var(--text-main)',
                           borderRadius: '8px',
-                          border: '2px solid #e2e8f0',
+                          border: '2px solid var(--border-color)',
                           fontSize: '1rem'
                         }}
                       />
@@ -396,10 +396,10 @@ const HRDashboard = () => {
                           setNewEmployee({ ...newEmployee, employeeType: e.target.value })
                         }
                         style={{
-                          backgroundColor: '#f8fafc',
-                          color: '#0f172a',
+                          backgroundColor: 'var(--surface-soft)',
+                          color: 'var(--text-main)',
                           borderRadius: '8px',
-                          border: '2px solid #e2e8f0',
+                          border: '2px solid var(--border-color)',
                           fontSize: '1rem'
                         }}
                       >
@@ -445,4 +445,3 @@ const HRDashboard = () => {
 };
 
 export default HRDashboard;
-

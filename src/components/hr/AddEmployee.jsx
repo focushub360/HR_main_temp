@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext.jsx";
-import "./EmployeeForm.css";
 
 const AddEmployee = () => {
   const { companies, addEmployeeToCompany, user } = useAuth();
@@ -228,9 +227,9 @@ const AddEmployee = () => {
         <div className="form-sections-wrapper">
           {/* Company Selection Section (Only for Super Admin) */}
           {!user?.companyId && (
-          <div className="form-section bg-light-primary">
-            <h3 className="section-title text-primary">
-              <i className="bi bi-building"></i> Company Assignment
+          <div className="form-section bg-light-primary p-4 rounded mb-4">
+            <h3 className="section-title text-primary mb-3">
+              <i className="bi bi-building me-2"></i> Company Assignment
             </h3>
             <div className="row">
               <div className="col-md-12 mb-3">
@@ -253,9 +252,9 @@ const AddEmployee = () => {
         )}
 
         {/* Personal Information Section */}
-        <div className="form-section">
-          <h3 className="section-title">
-            <i className="bi bi-person-fill"></i> Personal Information
+        <div className="form-section p-4 rounded mb-4 bg-white shadow-sm">
+          <h3 className="section-title mb-3">
+            <i className="bi bi-person-fill me-2"></i> Personal Information
           </h3>
           <div className="row">
             <div className="col-md-6 mb-3">
@@ -320,9 +319,9 @@ const AddEmployee = () => {
         </div>
 
         {/* Address Information Section */}
-        <div className="form-section">
-          <h3 className="section-title">
-            <i className="bi bi-house-fill"></i> Address Information
+        <div className="form-section p-4 rounded mb-4 bg-white shadow-sm">
+          <h3 className="section-title mb-3">
+            <i className="bi bi-house-fill me-2"></i> Address Information
           </h3>
           <div className="row">
             <div className="col-md-12 mb-3">
@@ -390,9 +389,9 @@ const AddEmployee = () => {
         </div>
 
         {/* Education Section */}
-        <div className="form-section">
-          <h3 className="section-title">
-            <i className="bi bi-book-fill"></i> Education
+        <div className="form-section p-4 rounded mb-4 bg-white shadow-sm">
+          <h3 className="section-title mb-3">
+            <i className="bi bi-book-fill me-2"></i> Education
           </h3>
           <div className="row">
             <div className="col-md-6 mb-3">
@@ -442,8 +441,8 @@ const AddEmployee = () => {
         </div>
 
         {/* Essential Employment Details */}
-        <div className="form-section">
-          <h3 className="section-title"><i className="bi bi-briefcase-fill"></i> Employment Details</h3>
+        <div className="form-section p-4 rounded mb-4 bg-white shadow-sm">
+          <h3 className="section-title mb-3"><i className="bi bi-briefcase-fill me-2"></i> Employment Details</h3>
           <div className="row">
             <div className="col-md-4 mb-3">
               <label className="form-label">Department *</label>
@@ -485,9 +484,9 @@ const AddEmployee = () => {
         </div>
 
         {/* Emergency Contact Section */}
-        <div className="form-section">
-          <h3 className="section-title">
-            <i className="bi bi-exclamation-circle-fill"></i> Emergency Contact
+        <div className="form-section p-4 rounded mb-4 bg-white shadow-sm">
+          <h3 className="section-title mb-3">
+            <i className="bi bi-exclamation-circle-fill me-2"></i> Emergency Contact
           </h3>
           <div className="row">
             <div className="col-md-4 mb-3">
@@ -527,8 +526,8 @@ const AddEmployee = () => {
         </div>
 
         {/* Documents Section */}
-        <div className="form-section">
-          <h3 className="section-title"><i className="bi bi-file-earmark-lock2-fill"></i> Identity Documents</h3>
+        <div className="form-section p-4 rounded mb-4 bg-white shadow-sm">
+          <h3 className="section-title mb-3"><i className="bi bi-file-earmark-lock2-fill me-2"></i> Identity Documents</h3>
 
           <div className="row mb-3">
             <div className="col-md-12">
@@ -536,22 +535,22 @@ const AddEmployee = () => {
                 <label className="form-label fw-bold">Upload Aadhar Card (PDF/Image)</label>
                 <input type="file" className="form-control" accept=".pdf,.jpg,.jpeg,.png" onChange={handleAadharFileChange} />
                 <small className="text-muted">This document will be securely stored in the system.</small>
-                {aadharFile && <p className="text-success mt-2"><i className="bi bi-check-circle"></i> Selected: {aadharFile.name}</p>}
+                {aadharFile && <p className="text-success mt-2 mb-0"><i className="bi bi-check-circle"></i> Selected: {aadharFile.name}</p>}
               </div>
             </div>
           </div>
         </div>
 
         {/* Certificates Section (Optional) */}
-        <div className="form-section">
-          <h3 className="section-title">
-            <i className="bi bi-file-earmark-pdf"></i> Certificates (Optional)
+        <div className="form-section p-4 rounded mb-4 bg-white shadow-sm">
+          <h3 className="section-title mb-3">
+            <i className="bi bi-file-earmark-pdf me-2"></i> Certificates (Optional)
           </h3>
           {/* Simplified Certificate UI */}
           <div className="row mb-3">
-            <div className="col-md-5"><input type="text" placeholder="Certificate Name" className="form-control" value={certificateInput.name} onChange={e => setCertificateInput(p => ({ ...p, name: e.target.value }))} /></div>
-            <div className="col-md-5"><input type="file" className="form-control" id="certificateFile" onChange={handleCertificateFileChange} /></div>
-            <div className="col-md-2"><button type="button" className="btn btn-success w-100" onClick={handleAddCertificate}>Add</button></div>
+            <div className="col-md-5 mb-2"><input type="text" placeholder="Certificate Name" className="form-control" value={certificateInput.name} onChange={e => setCertificateInput(p => ({ ...p, name: e.target.value }))} /></div>
+            <div className="col-md-5 mb-2"><input type="file" className="form-control" id="certificateFile" onChange={handleCertificateFileChange} /></div>
+            <div className="col-md-2 mb-2"><button type="button" className="btn btn-success w-100" onClick={handleAddCertificate}>Add</button></div>
           </div>
           {certificates.length > 0 && (
             <ul className="list-group">
@@ -566,9 +565,9 @@ const AddEmployee = () => {
 
         </div> {/* End of form-sections-wrapper */}
         
-        <div className="form-actions">
-          <button type="button" className="btn btn-secondary me-2" onClick={() => window.history.back()}>Cancel</button>
-          <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
+        <div className="form-actions d-flex justify-content-end gap-2 mt-4 pb-4">
+          <button type="button" className="btn btn-secondary" onClick={() => window.history.back()}>Cancel</button>
+          <button type="submit" className="btn btn-primary px-4" disabled={isSubmitting}>
             {isSubmitting ? 'Saving...' : 'Submit & Create Employee'}
           </button>
         </div>

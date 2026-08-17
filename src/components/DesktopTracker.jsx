@@ -182,7 +182,7 @@ const DesktopTracker = () => {
                             <div className="col-lg-10">
                                 <div className="p-4 rounded-4 text-center mt-2 glass-card" style={{ background: 'rgba(255,255,255,0.6)', borderStyle: 'dashed' }}>
                                     <h6 className="text-muted text-uppercase fw-bold small ls-1 mb-3">Window / Browser Tab Details</h6>
-                                    <p className="fs-5 text-dark fw-medium mb-0 text-break" style={{ fontFamily: 'monospace', color: '#333' }}>
+                                    <p className="fs-5 fw-medium mb-0 text-break" style={{ fontFamily: 'monospace', color: 'var(--text-main)' }}>
                                         {lastActivity.activeWindow?.title || 'No active window detected'}
                                     </p>
                                 </div>

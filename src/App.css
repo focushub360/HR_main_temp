@@ -152,6 +152,17 @@ body {
   transition: filter 0.3s ease;
 }
 
+/* The logo artwork uses dark navy text on a transparent background, which
+   reads fine on a light sidebar but becomes nearly invisible on the very
+   dark sidebar background used in dark mode. Give it a light backing panel
+   in dark mode so the brand colors stay intact and the text stays legible. */
+[data-theme='dark'] .logo-container {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 10px 1rem;
+  margin: 0 0.75rem 1rem;
+}
+
 /* Invert Logo for Light Mode (assuming original logo is white/light) 
    OR if original is dark, we might need different logic.
    Let's assume standard behavior: Logo.png is likely the colored/dark one?
@@ -363,7 +374,22 @@ input:checked+.slider .bi-moon-fill {
 
 .nav-item .icon svg {
   color: var(--text-sidebar);
-  transition: color 0.3s ease;
+  opacity: 0.85;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-item:hover .icon svg {
+  opacity: 1;
+}
+
+[data-theme='dark'] .nav-item .icon svg {
+  color: #e2e8f0;
+  opacity: 0.9;
+}
+
+[data-theme='dark'] .nav-item:hover .icon svg {
+  color: #ffffff;
+  opacity: 1;
 }
 
 .nav-item:hover {
@@ -384,6 +410,12 @@ input:checked+.slider .bi-moon-fill {
 
 .nav-item.active .icon svg {
   color: var(--text-sidebar-active);
+  opacity: 1;
+}
+
+[data-theme='dark'] .nav-item.active .icon svg {
+  color: #ffffff;
+  opacity: 1;
 }
 
 /* Sidebar Footer */
